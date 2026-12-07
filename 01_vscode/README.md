@@ -1,0 +1,54 @@
+# Visual Studio Code
+
+> 정밀하게 코딩하고, 에이전트와 협업하고, 에이전트 팀을 운용하며, 어디서든 작업을 이어가세요.
+
+공식 사이트: https://code.visualstudio.com/
+
+## 내용 요약
+
+Visual Studio Code는 Microsoft가 만든 오픈소스 코드 편집기입니다. 정밀한 코드 편집에 더해 AI 에이전트와의 협업, 여러 에이전트의 병렬 운용, 여러 기기와 서비스에 걸친 작업 이어가기를 내세웁니다.
+
+모델은 Anthropic, OpenAI, Google, Microsoft, 오픈 웨이트 중에서 고를 수 있고, 에이전트 하니스(Copilot, Claude, Codex)도 선택할 수 있습니다. Windows, macOS, Linux와 브라우저(vscode.dev)에서 사용할 수 있으며, 수천 개의 확장으로 기능을 넓힐 수 있습니다.
+
+## 핵심 기능
+
+| 기능 | 설명 |
+| --- | --- |
+| 정밀한 코딩 | 풍부한 언어 지원, 정교한 코드 탐색, 통합 디버거로 작성·디버깅·테스트·리팩터링 지원 |
+| 에이전트 협업 | 코드베이스를 이해하는 에이전트와 계획을 세우고, 변경 사항을 에디터 안에서 검토 |
+| 에이전트 팀 운용 | Agents 창에서 여러 에이전트가 백로그를 병렬 처리하고, 여러 저장소의 진행 상황과 변경 사항을 한곳에서 관리 |
+| 모델·하니스 선택 | 여러 회사의 모델 중 선택하거나 직접 API 키(BYOK) 사용, 하니스는 Copilot / Claude / Codex 중 선택 |
+| 작업 이어가기 | VS Code, GitHub Mobile, Copilot CLI, GitHub.com 사이에서 하나의 작업을 이어서 진행 |
+
+## 커스터마이징
+
+- **언어**: JavaScript, TypeScript, HTML, CSS는 기본 지원합니다. Python, Java, C++ 등은 확장을 통해 IntelliSense, 린팅, 디버깅을 추가합니다.
+- **확장**: Visual Studio Marketplace에서 테마, 도구, 통합, 워크플로 확장을 설치할 수 있습니다.
+- **환경**: Windows, macOS, Linux, 브라우저(vscode.dev)에서 사용하며, 컨테이너, SSH, WSL 기반 원격 개발도 지원합니다.
+
+## 오픈소스
+
+- 기여자 3,000명 이상
+- 병합된 PR 56,000건 이상
+- 로드맵, 반복 계획, 이슈가 모두 공개
+
+저장소: https://github.com/microsoft/vscode
+
+## 공지
+
+> ⚠️ **Local 하니스는 지원 중단(deprecated)** 되어 2027년 2월에 제거될 예정입니다. Copilot 하니스로 전환하도록 안내하고 있습니다.
+
+## 최근 블로그
+
+- 2026-12-01 — GitHub Copilot 통합 인라인 제안 모델 기술 보고서
+- 2026-11-18 — The Copilot harness: Building on a shared foundation
+- 2026-10-28 — VS Code Wrapped: GitHub Universe 2026
+- 2026-10-26 — Configurable Eagerness로 Copilot 인라인 제안 조정하기
+
+## 링크
+
+- [다운로드](https://code.visualstudio.com/download)
+- [문서](https://code.visualstudio.com/docs)
+- [릴리스 노트](https://code.visualstudio.com/updates)
+- [확장 마켓플레이스](https://marketplace.visualstudio.com/VSCode)
+- [vscode.dev](https://vscode.dev)
