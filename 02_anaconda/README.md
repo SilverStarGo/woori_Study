@@ -16,6 +16,8 @@
 4. [환경 내보내기와 공유](#4-환경-내보내기와-공유)
 5. [더 엄격한 재현 (lockfile)](#5-더-엄격한-재현-lockfile)
 6. [공유 팁](#6-공유-팁)
+7. [실습에서 쓰는 가상환경](#7-실습에서-쓰는-가상환경)
+8. [자주 만난 문제](#8-자주-만난-문제)
 
 ## 1. 기본 개념
 
@@ -119,3 +121,32 @@ conda-project lock     # conda-lock.default.yml 생성 (공유 가능)
 | 같은 OS끼리 정확히 똑같이 재현 | `conda env export` 또는 `explicit` 형식 |
 | Windows와 Mac/Linux 간 공유 | `--from-history` 로 내보내기 |
 | 팀 프로젝트, 배포 | `environment.yml`을 코드 저장소에 함께 커밋 |
+
+## 7. 실습에서 쓰는 가상환경
+
+수업용으로 만든 환경은 아래와 같습니다. (`conda env list`로 확인)
+
+| 환경 | Python | 주로 쓰는 실습 | 주요 라이브러리 |
+| --- | --- | --- | --- |
+| `py311` | 3.11 | 03 파이썬 · 04 데이터 · 05 YOLO · 08 HF · 10 OCR · 11 Streamlit | ultralytics, opencv-python, schedule, pytesseract, transformers 5.x, huggingface_hub 2.x, streamlit |
+| `llm` | 3.11 | 07 Groq · 09 Transformers · 11 Streamlit | groq, python-dotenv, transformers 4.x, sentence-transformers, deep-translator, ultralytics, streamlit |
+| `sahi` | 3.11 | 05 YOLO SAHI 실습 | sahi, ultralytics |
+| `yolo-cls` | 3.11 | 05 YOLO 분류 모델 학습 (GPU) | ultralytics, torch (CUDA 12.6) |
+| `label` | 3.9 | 라벨링 도구 | numpy, pandas |
+
+```bash
+conda activate py311
+pip install pytesseract                    # 필요한 라이브러리를 그 환경에 설치
+python -m pip list | findstr transformers  # 이 환경에 설치된 버전 확인 (Windows)
+```
+
+> 환경마다 라이브러리 버전이 다를 수 있다. 예) `transformers`는 `py311`에 5.x, `llm`에 4.x → 실습 페이지가 `transformers<5`를 쓰라고 하면 `llm`에서 실행
+
+## 8. 자주 만난 문제
+
+| 문제 | 원인 | 해결 |
+| --- | --- | --- |
+| `ModuleNotFoundError: No module named 'streamlit'` | 라이브러리가 없는 환경에서 실행 | `conda activate 환경이름` 후 실행, VS Code 인터프리터도 같은 환경으로 |
+| `deep_translator`는 `llm`에만, `pytesseract`는 `py311`에만 있음 | 환경마다 설치한 것이 다름 | 실습에 맞는 환경을 고르거나 그 환경에 `pip install` |
+| `conda activate`가 PowerShell에서 안 됨 | conda 초기화 안 됨 | `conda init powershell` 후 터미널 다시 열기 |
+| 설치는 했는데 VS Code에서는 안 됨 | VS Code가 다른 파이썬을 씀 | `Ctrl + Shift + P` → Python: Select Interpreter |
