@@ -52,3 +52,48 @@ Visual Studio Code는 Microsoft가 만든 오픈소스 코드 편집기입니다
 - [릴리스 노트](https://code.visualstudio.com/updates)
 - [확장 마켓플레이스](https://marketplace.visualstudio.com/VSCode)
 - [vscode.dev](https://vscode.dev)
+
+---
+
+## 실습 환경에서 쓰는 방법
+
+### 설치한 확장
+
+| 확장 | 역할 |
+| --- | --- |
+| **Python** (`ms-python.python`) | 파이썬 실행 · 인터프리터 선택 |
+| **Pylance** | 자동 완성, 타입 힌트 검사 |
+| **Python Debugger** (`debugpy`) | 중단점 걸고 한 줄씩 실행 (F5) |
+| **Python Environments** | conda 가상환경 목록 보기 · 바꾸기 |
+| **Error Lens** | 오류 메시지를 코드 줄 옆에 바로 표시 |
+| **autoDocstring** | `"""` 입력하면 독스트링 양식 자동 완성 |
+| **IntelliCode** | AI 추천 자동 완성 |
+
+### 인터프리터(가상환경) 고르기
+- `Ctrl + Shift + P` → **Python: Select Interpreter** → `py311` 또는 `llm` 선택
+- 오른쪽 아래 상태 표시줄에서도 바꿀 수 있음
+- 라이브러리가 있는데 `ModuleNotFoundError`가 나면 → **다른 가상환경이 선택된 것**이 원인인 경우가 많음
+
+### 터미널
+- `` Ctrl + ` `` (숫자 1 왼쪽 백틱 키) : 터미널 열기
+- 실습 코드의 경로는 `05_yolo/...`, `10_ocr/...`처럼 **`woori` 폴더 기준**이라, 터미널 위치를 `woori`로 두고 실행
+- Streamlit 앱은 ▶ 실행 버튼이 아니라 터미널에서 `streamlit run 파일.py`
+
+### 자주 쓰는 단축키
+
+| 단축키 | 기능 |
+| --- | --- |
+| `Ctrl + S` | 저장 (탭에 ● 가 있으면 저장 안 된 상태) |
+| `Ctrl + /` | 주석 켜기 / 끄기 |
+| `Alt + ↑ / ↓` | 줄 위아래로 옮기기 |
+| `Shift + Alt + ↓` | 줄 복사 |
+| `Ctrl + D` | 같은 단어 여러 개 선택 |
+| `F5` | 디버그 실행 |
+
+### 자주 만난 문제
+
+| 문제 | 원인 | 해결 |
+| --- | --- | --- |
+| `Failed to save ... The content of the file is newer` | 다른 프로그램이 파일을 먼저 바꿈 | **Compare**로 비교 → 내 것이 맞으면 **Overwrite**, 바뀐 것이 맞으면 **Revert** |
+| 디버그(F5)로 실행하면 `.env`를 못 찾음 | 디버그는 실행 폴더가 달라질 수 있음 | 코드에서 파일 위치 기준으로 `.env` 경로 지정 |
+| 저장했는데 예전 결과가 나옴 | 저장 안 하고 실행 | `Ctrl + S` 후 실행 (또는 Auto Save 켜기) |
