@@ -120,7 +120,19 @@ while True:
 | 파일 | 차이 |
 |---|---|
 | `v07_03_chatbot_1.py` | 기본 대화형 챗봇 (`messages = []`로 시작) |
-| `v07_03_chatbot_2.py` | `system` 규칙으로 AI 성격 지정 + `pyfiglet` 시작 화면 |
+| `v07_03_chatbot_2.py` | `system` 규칙으로 AI 성격 지정 + `pyfiglet` 시작 화면 + `temperature=0.7` |
+
+### 답변 옵션 — temperature
+```python
+res = client.chat.completions.create(model="openai/gpt-oss-20b", messages=messages, temperature=0.7)
+```
+| 값 | 답변 |
+|---|---|
+| `0` 에 가까움 | 매번 비슷하고 정확한 답 |
+| `1` 에 가까움 | 매번 다르고 다양한 답 |
+
+> `max_tokens=500`처럼 답변 길이 상한을 걸면 토큰(무료 사용량)을 아낄 수 있다.
+> 대화가 길어질수록 `messages` 전체를 보내서 토큰을 많이 쓴다 → 오래된 기록은 잘라서 보내는 방법도 있다 (`messages[-6:]`).
 
 ---
 
@@ -151,7 +163,8 @@ while True:
 | `GroqError: The api_key client option must be set` | `.env`를 못 찾아서 키가 비어 있음 (디버그 모드는 실행 폴더 기준으로 찾는 경우가 있음) | `load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))`로 위치 지정 |
 | `TypeError: ... unexpected keyword argument 'message'` | 매개변수 이름 오타 | `messages` (끝에 `s`) |
 | `NameError: name 'pyfiglet' is not defined` | `import`를 안 함 | 맨 위에 `import pyfiglet` |
-| `ModuleNotFoundError: No module named '...'` | 라이브러리 설치를 안 함 | `pip install 라이브러리` |
+| `ModuleNotFoundError: No module named '...'` | 라이브러리 설치를 안 함 | `pip install 라이브러리` (groq는 `llm` 환경에 설치됨) |
+| `429 Too Many Requests` / `rate limit` | 짧은 시간에 요청이 너무 많거나 하루 한도 초과 | 잠깐 기다렸다 다시, `try/except`로 잡아서 안내 문구 출력 |
 
 ---
 
@@ -160,3 +173,6 @@ while True:
 이 실습을 바탕으로 **Groq + 무료 환율 API**를 합친 환율 챗봇을 만들어 별도 레포로 제출했다.
 
 👉 [261215_bucheon_chatbot_JES](https://github.com/SilverStarGo/261215_bucheon_chatbot_JES)
+
+- 환율 API에서 받은 실제 환율을 `system` 메시지에 넣어 AI가 지어낸 숫자를 말하지 않게 함
+- README는 투표 사이트가 읽을 수 있게 `## 기능` 목록과 `SYSTEM_PROMPT = """..."""` 지침 상수로 정리
