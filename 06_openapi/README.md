@@ -47,6 +47,7 @@ url_cctv = (
 )
 ```
 > 주소 뒤 `?` 다음부터가 파라미터이고, 각 파라미터는 `&`로 이어 붙인다.
+> 여기서 받은 CCTV 주소(`.m3u8`)는 05 YOLO 실시간 탐지와 11 Streamlit CCTV 앱에서도 그대로 쓴다.
 
 ---
 
@@ -149,6 +150,7 @@ flowchart LR
 | `KeyError: 'cctv_url'` | 서버가 정한 열 이름과 다름 | 열 이름은 `cctvurl` 그대로 쓰기 |
 | `TypeError: ... missing 1 required positional argument` | 매개변수 없이 함수 호출 | 기본값 지정 (`cctv_index=77`) |
 | `프레임 읽기 실패` | 실시간 스트림이 끊기거나 주소가 바뀜 | 다른 번호의 CCTV로 다시 시도 |
+| `IndexError` / `KeyError: 100` | CCTV 번호가 목록 개수보다 큼 | `len(cctv_play)`로 개수 확인 후 그보다 작은 번호 |
 
 ---
 
