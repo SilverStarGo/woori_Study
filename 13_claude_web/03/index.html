@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>금융 계산기</title>
+  <script>
+    // 화면이 그려지기 전에 테마를 정해 깜빡임을 막는다
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('finance.theme'); } catch (e) {}
+      var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>금융 계산기</h1>
+      <button type="button" class="theme" id="themeToggle"></button>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-loan" data-tab="loan" aria-controls="loan">대출 상환</button>
+      <button type="button" role="tab" id="tab-saving" data-tab="saving" aria-controls="saving">예금·적금</button>
+    </nav>
+
+    <section class="panel" id="loan" role="tabpanel" aria-labelledby="tab-loan">
+      <form class="card form" id="loanForm" novalidate>
+        <div class="field">
+          <label for="loanAmount">대출금 (원)</label>
+          <input id="loanAmount" data-money inputmode="numeric" autocomplete="off" placeholder="예: 12,000,000">
+          <p class="error" data-for="loanAmount"></p>
+        </div>
+        <div class="field">
+          <label for="loanRate">연이율 (%)</label>
+          <input id="loanRate" inputmode="decimal" autocomplete="off" placeholder="예: 4.5">
+          <p class="error" data-for="loanRate"></p>
+        </div>
+        <div class="field">
+          <label for="loanMonths">대출 기간 (개월)</label>
+          <input id="loanMonths" inputmode="numeric" autocomplete="off" placeholder="예: 120">
+          <p class="error" data-for="loanMonths"></p>
+        </div>
+        <div class="field">
+          <label for="loanGrace">거치 기간 (개월)</label>
+          <input id="loanGrace" inputmode="numeric" autocomplete="off" placeholder="없으면 비워 두세요">
+          <p class="error" data-for="loanGrace"></p>
+        </div>
+        <div class="field wide">
+          <label for="loanMethod">상환 방식</label>
+          <select id="loanMethod">
+            <option value="annuity">원리금균등 (매달 같은 금액)</option>
+            <option value="principal">원금균등 (매달 같은 원금)</option>
+            <option value="bullet">만기일시 (만기에 원금 상환)</option>
+          </select>
+        </div>
+        <button type="submit" class="submit">계산</button>
+      </form>
+      <div class="output" id="loanOutput" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="panel" id="saving" role="tabpanel" aria-labelledby="tab-saving" hidden>
+      <form class="card form" id="savingForm" novalidate>
+        <div class="field">
+          <label for="savingType">종류</label>
+          <select id="savingType">
+            <option value="deposit">예금 (한 번에 맡기기)</option>
+            <option value="installment">적금 (매월 초 납입)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="savingAmount" id="savingAmountLabel">예치금 (원)</label>
+          <input id="savingAmount" data-money inputmode="numeric" autocomplete="off" placeholder="예: 10,000,000">
+          <p class="error" data-for="savingAmount"></p>
+        </div>
+        <div class="field">
+          <label for="savingRate">연이율 (%)</label>
+          <input id="savingRate" inputmode="decimal" autocomplete="off" placeholder="예: 3.5">
+          <p class="error" data-for="savingRate"></p>
+        </div>
+        <div class="field">
+          <label for="savingMonths">기간 (개월)</label>
+          <input id="savingMonths" inputmode="numeric" autocomplete="off" placeholder="예: 12">
+          <p class="error" data-for="savingMonths"></p>
+        </div>
+        <div class="field">
+          <label for="savingInterest">이자 방식</label>
+          <select id="savingInterest">
+            <option value="simple">단리</option>
+            <option value="compound">월복리</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="savingTax">과세</label>
+          <select id="savingTax">
+            <option value="0.154">일반과세 (15.4%)</option>
+            <option value="0.095">세금우대 (9.5%)</option>
+            <option value="0">비과세</option>
+          </select>
+        </div>
+        <button type="submit" class="submit">계산</button>
+      </form>
+      <div class="output" id="savingOutput" aria-live="polite" hidden></div>
+    </section>
+
+    <p class="notice">계산 결과는 참고용이며 실제 금융상품과 다를 수 있습니다.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

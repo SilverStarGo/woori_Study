@@ -1,0 +1,160 @@
+:root {
+  --bg: #f3f5f9;
+  --card: #ffffff;
+  --text: #1c2330;
+  --muted: #667085;
+  --line: #dde2ea;
+  --accent: #2563eb;
+  --accent-text: #ffffff;
+  --principal: #2563eb;
+  --interest: #f59e0b;
+  --error: #c62828;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #10141c;
+  --card: #1a202b;
+  --text: #e8ecf3;
+  --muted: #98a2b3;
+  --line: #2e3747;
+  --accent: #60a5fa;
+  --accent-text: #0b1220;
+  --principal: #60a5fa;
+  --interest: #fbbf24;
+  --error: #ff8a80;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.top h1 { margin: 0; font-size: 1.5rem; }
+
+.theme {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 6px 14px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0 12px;
+}
+.tabs button {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+.tabs button[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: bold;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
+}
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: .9rem; color: var(--muted); }
+.field input, .field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.field input:disabled { opacity: .45; }
+.field input[aria-invalid="true"] { border-color: var(--error); }
+.error { margin: 0; min-height: 1.2em; font-size: .8rem; color: var(--error); }
+.wide, .submit { grid-column: 1 / -1; }
+.submit {
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: bold;
+}
+
+.output { display: grid; gap: 12px; margin-top: 12px; }
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+.stat span { display: block; font-size: .85rem; color: var(--muted); }
+.stat strong { display: block; margin-top: 4px; font-size: 1.25rem; overflow-wrap: anywhere; }
+.stat:first-child strong { color: var(--accent); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .85rem; }
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 2px;
+}
+.principal { background: var(--principal); fill: var(--principal); }
+.interest { background: var(--interest); fill: var(--interest); }
+
+.chart-max, .chart-axis { font-size: .8rem; color: var(--muted); }
+.chart-max { margin: 10px 0 4px; }
+.chart svg {
+  display: block;
+  width: 100%;
+  height: 200px;
+  border-bottom: 1px solid var(--line);
+}
+.chart-axis { display: flex; justify-content: space-between; margin-top: 4px; }
+
+.table-box { max-height: 340px; overflow: auto; padding: 0; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--card); color: var(--muted); }
+th:first-child, td:first-child { text-align: center; }
+
+.notice { text-align: center; font-size: .8rem; color: var(--muted); }
+
+@media (max-width: 520px) {
+  .form { grid-template-columns: 1fr; }
+  th, td { padding: 6px; font-size: .8rem; }
+}
