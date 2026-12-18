@@ -1,0 +1,27 @@
+*.jpg
+*.jpeg
+*.png
+*.pt
+*.txt
+*.zip
+*.avi
+*.mp4
+clip_b32_datacomp.ts
+
+05_yolo/01_basic/make_cls_yolo_model/
+05_yolo/01_basic/cls_submit/
+
+# API 키 파일 (깃허브에 올리지 않음)
+.env
+
+# 별도 레포로 제출한 챗봇 폴더
+261215_7_groq_api/
+
+# 파이썬 실행할 때 자동으로 생기는 폴더
+__pycache__/
+
+# Gradio가 자동으로 만드는 폴더
+.gradio/
+
+# 별도 레포로 제출한 허깅페이스 과제 폴더
+261216_8_huggingface/
