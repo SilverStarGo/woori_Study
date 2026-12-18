@@ -1,0 +1,304 @@
+/* 색 값은 design.md 의 토큰을 그대로 옮긴 것입니다. */
+:root {
+  --primary: #ff5d00;
+  --on-primary: #ffffff;
+  --background: #ffffff;
+  --surface1: #00000008;
+  --inverse-surface: #202020;
+  --on-inverse-surface: #f3f3f3;
+  --outline1: #0000000d;
+  --outline2: #0000001a;
+  --on-view1: #0c0c0c;
+  --on-view2: #373737cc;
+  --on-view3: #949494;
+  --on-view-primary: #ff5d00;
+  --on-view-error: #e30f32;
+  --overlay: #0000000d;
+  --dim: #000000b2;
+  --toast-check: #0ca954;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --background: #0c0c0c;
+  --surface1: #ffffff0d;
+  --inverse-surface: #f3f3f3;
+  --on-inverse-surface: #0c0c0c;
+  --outline1: #ffffff14;
+  --outline2: #ffffff26;
+  --on-view1: #f3f3f3;
+  --on-view2: #f3f3f3a6;
+  --on-view3: #747474;
+  --on-view-primary: #ff7430;
+  --on-view-error: #fd5b59;
+  --overlay: #ffffff1a;
+  --dim: #000000cc;
+  --toast-check: #078641;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  display: flow-root; /* 계산기의 위쪽 여백이 body 밖으로 밀려 스크롤이 생기지 않게 합니다. */
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--on-view1);
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible { outline: 2px solid var(--on-view1); outline-offset: 2px; }
+button:disabled { opacity: 0.35; cursor: default; }
+
+svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 배치: 좁은 화면은 계산기가 화면을 채웁니다. */
+.app { display: flex; justify-content: center; min-height: 100vh; min-height: 100dvh; }
+
+.calculator {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 440px;
+  padding: 12px 16px 16px;
+}
+
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.bar h1, .bar h2 { font-size: 16px; line-height: 20px; font-weight: 700; }
+.bar-actions { display: flex; align-items: center; gap: 4px; }
+
+.text-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--on-view2);
+}
+
+.icon-button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; }
+:root[data-theme='light'] .icon-sun, :root[data-theme='dark'] .icon-moon { display: none; }
+
+/* 표시창 */
+.display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  min-height: 190px;
+  padding: 16px 0 8px;
+  text-align: right;
+}
+
+.previous {
+  width: 100%;
+  min-height: 28px;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--on-view3);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.current {
+  display: block;
+  width: 100%;
+  min-height: 86px;
+  font-size: 72px;
+  line-height: 86px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.current.is-error {
+  font-size: 20px !important;
+  font-weight: 700;
+  white-space: normal;
+  color: var(--on-view-error);
+}
+
+.copy { margin-right: -8px; }
+
+/* = 를 누른 순간: 식이 위로 올라가고 결과가 커집니다. */
+.display.is-evaluated .previous { animation: rise 220ms ease-out; }
+.display.is-evaluated .current { animation: grow 220ms ease-out; transform-origin: right bottom; }
+
+@keyframes rise { from { transform: translateY(48px); color: var(--on-view1); } }
+@keyframes grow { from { transform: scale(0.6); opacity: 0; } }
+
+/* 키패드 */
+.keypad { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 64px; gap: 8px; }
+
+.key {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--surface1);
+  font-size: 24px;
+  font-weight: 500;
+  user-select: none;
+}
+
+.key-tool { background: none; border: 1px solid var(--outline2); font-size: 20px; color: var(--on-view2); }
+.key-operator { color: var(--on-view-primary); font-size: 32px; }
+.key-equals { grid-column: span 3; background: var(--primary); color: var(--on-primary); font-size: 32px; font-weight: 800; }
+
+.key:active, .key.is-pressed { background-image: linear-gradient(var(--overlay), var(--overlay)); }
+
+@media (hover: hover) {
+  .key:hover, .text-button:not(:disabled):hover, .icon-button:hover { background-image: linear-gradient(var(--overlay), var(--overlay)); }
+}
+
+/* 기록: 좁은 화면에서는 바텀 시트 */
+.history {
+  position: fixed;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  height: min(70vh, 560px);
+  padding: 12px 16px 16px;
+  background: var(--background);
+  border-top: 1px solid var(--outline2);
+  border-radius: 20px 20px 0 0;
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 200ms ease-out, visibility 200ms;
+}
+
+/* 열 때는 visibility 를 바로 바꿔야 닫기 버튼에 포커스를 줄 수 있습니다. */
+.history.is-open { transform: none; visibility: visible; transition: transform 200ms ease-out; }
+
+.scrim { position: fixed; inset: 0; z-index: 1; background: var(--dim); opacity: 0; pointer-events: none; transition: opacity 200ms; }
+.scrim.is-open { opacity: 1; pointer-events: auto; }
+
+.history-empty { padding: 32px 0; font-size: 14px; line-height: 20px; color: var(--on-view3); text-align: center; }
+.history-list { flex: 1; min-height: 0; overflow-y: auto; list-style: none; }
+.history-list li { border-bottom: 1px solid var(--outline1); }
+
+.history-item {
+  display: block;
+  width: 100%;
+  padding: 12px 8px;
+  border-radius: 8px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.history-item:hover { background: var(--surface1); }
+.history-item:focus-visible { outline-offset: -2px; }
+.history-expr { display: block; font-size: 14px; line-height: 20px; color: var(--on-view3); }
+.history-result { display: block; font-size: 24px; line-height: 32px; font-weight: 700; }
+
+.outlined-button {
+  margin-top: auto;
+  min-height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--outline2);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 알림 */
+.toast {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10000px;
+  background: var(--inverse-surface);
+  color: var(--on-inverse-surface);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translate(-50%, -8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms, transform 160ms, visibility 160ms;
+}
+
+.toast.is-open { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.toast svg { width: 20px; height: 20px; stroke: var(--toast-check); stroke-width: 2.5; }
+.toast.is-error svg { display: none; }
+
+/* 넓은 화면: 계산기 옆에 기록 패널 */
+@media (min-width: 1024px) {
+  .app {
+    align-self: center;
+    width: 760px;
+    height: 720px;
+    min-height: 0;
+    margin: max(24px, calc((100vh - 720px) / 2)) auto 24px;
+    border: 1px solid var(--outline2);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .calculator { flex: none; width: 438px; max-width: none; padding: 16px 24px 24px; }
+
+  .history {
+    position: static;
+    flex: 1;
+    min-width: 0;
+    height: auto;
+    padding: 16px 24px 24px;
+    border-top: 0;
+    border-left: 1px solid var(--outline1);
+    border-radius: 0;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .history-open, .history-close, .scrim { display: none; }
+}
+
+/* 넓지만 낮은 화면(노트북 등): = 버튼이 화면 안에 들어오도록 줄입니다. */
+@media (min-width: 1024px) and (max-height: 767px) {
+  .app { height: max(576px, calc(100vh - 48px)); margin: 24px auto; }
+  .keypad { grid-auto-rows: 52px; gap: 6px; }
+  .display { min-height: 150px; padding-top: 4px; }
+}
+
+/* 낮은 화면(휴대폰 가로 등) */
+@media (max-height: 700px) and (max-width: 1023px) {
+  .keypad { grid-auto-rows: 52px; gap: 6px; }
+  .display { min-height: 150px; padding-top: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
