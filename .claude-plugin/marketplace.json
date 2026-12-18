@@ -1,0 +1,16 @@
+{
+  "name": "woori-marketplace",
+  "owner": { "name": "SilverStarGo" },
+  "plugins": [
+    {
+      "name": "error-quiz",
+      "source": "./14_claude",
+      "description": "내가 고친 에러를 문제로 다시 풀어 보는 복습 스킬"
+    },
+    {
+      "name": "exp-log",
+      "source": "./15_exp_log",
+      "description": "YOLO 학습 결과를 README 실험 비교표에 자동으로 기록하는 Hook"
+    }
+  ]
+}

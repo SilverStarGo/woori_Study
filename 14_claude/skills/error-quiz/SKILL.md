@@ -19,7 +19,7 @@ allowed-tools: Read, Glob, Grep
 
 ## 저장 파일
 
-`C:\Users\Woori\Documents\Claude\error-quiz\quiz.md`
+`~/Documents/Claude/error-quiz/quiz.md` (`~`는 사용자 홈 폴더)
 
 문제 하나의 형식:
 

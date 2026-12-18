@@ -17,17 +17,18 @@
 
 ## 2. 설치 & 실행
 
-`error-quiz` 폴더를 아래 위치에 복사한다.
+Claude Code에서 아래 두 줄을 **한 줄씩** 입력한다.
 
 ```
-C:\Users\<사용자이름>\.claude\skills\error-quiz\SKILL.md
+/plugin marketplace add SilverStarGo/woori_Study
+/plugin install error-quiz@woori-marketplace
 ```
 
-Claude Code를 새로 연 뒤 입력한다.
+Claude Code를 새로 연 뒤 실행한다.
 
 ```
-/error-quiz                                   # 저장된 문제와 이 대화의 에러로 퀴즈
-/error-quiz streamlit run에 파일명을 빼먹은 에러   # 에러를 알려 주며 시작
+/error-quiz:error-quiz                                   # 저장된 문제와 이 대화의 에러로 퀴즈
+/error-quiz:error-quiz streamlit run에 파일명을 빼먹은 에러   # 에러를 알려 주며 시작
 ```
 
 ---
@@ -46,7 +47,7 @@ Claude Code를 새로 연 뒤 입력한다.
 
 ## 4. 안전장치
 
-- 직접 `/error-quiz`를 입력할 때만 실행됨
+- 직접 명령을 입력할 때만 실행됨
 - API 키 같은 비밀값은 `<가림>`으로 표시
 
 ---
