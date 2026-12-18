@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>생활 계산기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>생활 계산기</h1>
+
+    <nav class="tabs" id="tabs">
+      <button type="button" data-tab="bmi" class="active">BMI</button>
+      <button type="button" data-tab="discount">할인율</button>
+      <button type="button" data-tab="split">더치페이</button>
+      <button type="button" data-tab="date">날짜 차이</button>
+    </nav>
+
+    <section class="panel" id="bmi">
+      <label>키 (cm)<input id="height" inputmode="none" autocomplete="off"></label>
+      <label>몸무게 (kg)<input id="weight" inputmode="none" autocomplete="off"></label>
+    </section>
+
+    <section class="panel" id="discount" hidden>
+      <label>원래 가격 (원)<input id="price" inputmode="none" autocomplete="off"></label>
+      <label>할인율 (%)<input id="rate" inputmode="none" autocomplete="off"></label>
+    </section>
+
+    <section class="panel" id="split" hidden>
+      <label>총 금액 (원)<input id="total" inputmode="none" autocomplete="off"></label>
+      <label>인원수 (명)<input id="people" inputmode="none" autocomplete="off"></label>
+      <label>올림 단위
+        <select id="unit">
+          <option value="1">1원</option>
+          <option value="10">10원</option>
+          <option value="100" selected>100원</option>
+          <option value="1000">1,000원</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="panel" id="date" hidden>
+      <label>시작일<input type="date" id="startDate"></label>
+      <label>종료일<input type="date" id="endDate"></label>
+    </section>
+
+    <output class="result" id="result"></output>
+
+    <div class="keypad" id="keypad">
+      <button type="button">7</button>
+      <button type="button">8</button>
+      <button type="button">9</button>
+      <button type="button">4</button>
+      <button type="button">5</button>
+      <button type="button">6</button>
+      <button type="button">1</button>
+      <button type="button">2</button>
+      <button type="button">3</button>
+      <button type="button">.</button>
+      <button type="button">0</button>
+      <button type="button" data-action="backspace" aria-label="한 글자 지우기">⌫</button>
+      <button type="button" data-action="clear" class="clear" aria-label="이 화면의 입력 모두 지우기">AC</button>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
